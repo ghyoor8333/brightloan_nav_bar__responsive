@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main-header-web {
+            position: fixed;
+            width: 100%;
+            z-index: 999;
+            background-color: #fff;
+            height: 78px;
+            top: 0px;
+        }
+
+        .inner-header {
+            background-image: url(header-background-1\ \(1\).png);
+            background-repeat: no-repeat;
+            background-position: top right;
+            width: 82%;
+            height: 78px;
+            background-size: contain;
+            float: right;
+        }
+
+        .logo-div {
+            position: absolute;
+            top: 7px;
+            left: 60px;
+        }
+
+        .top-menu {
+            display: flex;
+            justify-content: end;
+            padding-right: 28px;
+            margin-top: -1px;
+        }
+
+        .search_bar {
+            position: relative;
+            margin-right: 20px;
+        }
+
+        .search_bar input {
+            width: 250px;
+            border: none;
+            border-radius: 6px;
+            padding: 1px 30px 1px 10px;
+            height: 30px;
+            margin-top: 3px;
+            font-family: "Lato";
+            font-size: 16px;
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        #results {
+            position: absolute;
+            z-index: 999;
+            background-color: #ffffff;
+            margin-top: 4px;
+            height: auto;
+            display: none;
+            width: 300px;
+            overflow-y: auto;
+            box-shadow: 0px 0px 7px 0px #00000052;
+            padding: 10px 0px;
+            border-radius: 10px;
+            max-height: 270px;
+        }
+
+        .search_bar .search_icon {
+            position: absolute;
+            top: 8px;
+            right: 6px;
+            font-size: 19px;
+            color: #ea652b;
+            cursor: pointer;
+        }
+
+        .top-menu ul {
+            display: flex;
+
+            align-items: center;
+            height: 34px;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        .login-gif {
+            width: 35px;
+            height: 35px;
+        }
+
+        .top-menu ul li a {
+            margin-right: 28px;
+            text-decoration: none;
+            color: #fff;
+            font-family: "Lato";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+            display: flex;
+
+            align-items: center;
+        }
+
+        .credit_score {
+            height: 16px;
+        }
+
+        .header {
+            display: block;
+            width: 100%;
+            position: relative;
+
+            z-index: 99;
+        }
+
+        nav {
+            display: block;
+        }
+
+        .menu-main {
+            display: flex;
+            justify-content: end;
+            padding-right: 28px;
+            margin-bottom: 0px;
+            height: 45px;
+            align-items: center;
+        }
+
+        .header .menu>ul>li {
+            display: inline-block;
+            line-height: 32px;
+            margin-right: 28px;
+        }
+
+        .header .menu>ul>li>a {
+            font-size: 18px;
+            font-weight: 400;
+            color: #4d4d4d;
+            font-family: "Lato";
+            position: relative;
+            text-transform: capitalize;
+            transition: color 0.3s ease;
+        }
+
+        li.menu-item-has-children {
+            position: relative;
+        }
+
+        .header_apply_btn {
+            border: none;
+            padding: 8px 26px;
+            border-radius: 2px;
+            background: linear-gradient(0deg, rgb(218, 53, 44) 0%, rgb(234, 101, 43) 100%);
+            font-family: Lato;
+            font-size: 18px;
+            text-decoration: none;
+            color: rgb(255, 255, 255) !important;
+            font-weight: 600 !important;
+        }
+
+        .hamburger {
+            display: none;
+            width: 30px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background: #ea652b;
+            margin: 6px 0;
+            transition: 0.3s;
+        }
+
+     
+
+        @media (max-width: 768px) {
+
+             .logo-div {
+
+                left: 12px;
+            }
+
+            /* Top menu hide */
+            .top-menu {
+                display: none;
+            }
+
+            /* Hamburger show */
+            .hamburger {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 22px;
+                z-index: 1000;
+            }
+
+            /* Mobile Menu */
+            .menu-main {
+                flex-direction: column;
+                justify-content: start;
+                position: fixed;
+                top: 86px;
+                left: -100%;
+                width: 75%;
+                height: 100vh;
+                background: #fff;
+                padding: 20px;
+                transition: left 0.4s ease;
+                box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+                z-index: 99999;
+                border-top-right-radius: 20px;
+            }
+
+            .menu-main.active {
+                left: 0;
+            }
+
+            .menu-main li {
+                width: 100%;
+                border-bottom: 1px dotted #eb8612;
+                margin: 0;
+            }
+
+            .menu-main li a {
+                padding:  10px;
+                display: block;
+                font-size: 18px;
+            }
+
+            .inner-header {
+                background-image: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-header-web">
+        <div class="inner-header">
+            <div class="logo-div">
+                <a href="/"><img class="logo-ugro" src="brand_logo.svg" alt="Ugro Capital Logo"></a>
+            </div>
+            <div class="top-menu">
+                <div class="search_bar">
+                    <input type="text" id="search-bar" placeholder="Search.." aria-label="Search">
+                    <div id="results"></div>
+                    <i class="fa fa-search search_icon"></i>
+                </div>
+                <ul>
+                    <li>
+                        <a href="#"> <img class="login-gif"
+                                src="https://www.ugrocapital.com/newImages/login.webp" alt="Customer Login">
+                            Customer Login</a>
+                    </li>
+                    <li>
+                        <a href="#"> <img class="credit_score" src="credit.webp"
+                                alt="GRO Score">
+                            GRO Score</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="">
+                <header class="header">
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="header-item item-center">
+                        <nav class="menu">
+                            <ul class="menu-main" id="menuMain">
+                                <li>
+                                    <a class="underline" href="/">Home</a>
+                                </li>
+                                <li class="menu-item-has-children">
+                                    <a href="/about" class="underline">About Us</a>
+
+                                </li>
+                                <li class="menu-item-has-children Products_menu_box">
+                                    <a class="underline" href="#">Products </a>
+
+                                </li>
+                                <li class="menu-item-has-children">
+                                    <a href="/investor-relation" class="underline">FAQs</a>
+
+                                </li>
+                                <li class="menu-item-has-children">
+                                    <a href="/lending-service-provider" class="underline">Repay Loan</a>
+
+                                </li>
+
+                                <li> <a href="/contact" class="underline">Contact</a></li>
+                                <li> <a href="#" class=" header_apply_btn">Apply
+                                        Now</a></li>
+
+
+                            </ul>
+                        </nav>
+                    </div>
+                </header>
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menuMain");
+
+        hamburger.addEventListener("click", () => {
+
+            menu.classList.toggle("active");
+        });
+    </script>
+    
+    
+</body>
+</html>
